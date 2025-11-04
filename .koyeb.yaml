@@ -1,0 +1,6 @@
+name: nova-chatbot
+builder:
+  type: docker
+ports:
+  - port: 3000
+    protocol: http

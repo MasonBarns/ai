@@ -5,11 +5,11 @@ import torch
 
 app = FastAPI()
 
-# Load model and tokenizer
+# Load model
 tokenizer = AutoTokenizer.from_pretrained("EleutherAI/gpt-j-6B")
 model = AutoModelForCausalLM.from_pretrained("EleutherAI/gpt-j-6B")
 
-# Store chat history in memory (simple version)
+# Simple in-memory chat history
 chat_history = []
 
 @app.get("/")
@@ -24,7 +24,7 @@ async def chat(request: Request):
     # Add user input to history
     chat_history.append(f"User: {user_input}")
 
-    # Build prompt with system message and recent history
+    # Build prompt with personality and recent history
     system_prompt = (
         "You are Nova, a friendly and helpful AI assistant. "
         "You respond clearly, use emojis occasionally, and keep conversations engaging.\n"
